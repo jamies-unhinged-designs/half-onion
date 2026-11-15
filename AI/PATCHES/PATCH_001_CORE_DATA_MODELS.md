@@ -36,11 +36,11 @@ Everything except the two listed paths: `half_onion/__init__.py`, `tests/test_sm
 
 1. Define enums or validated string constants for `Role` (`base`, `veg`, `protein`, `flavour`), `StorageType` (`fridge`, `freezer`, `pantry`), `DateType` (`use_by`, `best_before`), `ShelfAmount` (`full`, `half`, `a_little`), and `UrgencyState` (`green`, `amber`, `red`).
 2. Define immutable dataclasses (`frozen=True`) for `Food`, `ShelfItem`, `TemplateSlot`, `Template`, and `Household`, using only Python 3.8+ standard-library types (`dataclasses`, `datetime.date`, `enum`, `typing`).
-2a. Include at least these fields, because PATCH_002 and PATCH_003 depend on them and cannot edit this file: `Food` (`id`, `name`, `role`, `category`, `tags`, `allergens`, `date_type`, `shelf_life_days_by_storage`, `shelf_life_source`); `ShelfItem` (`food_id`, `storage`, `amount`, `estimated_use_by`); `TemplateSlot` (`role`, `required`); `Template` (`id`, `name`, `family`, `slots`, `equipment`, `tags`); `Household` (`allergens`, `exclusions`, `equipment`, `staples`). Collections are tuples or frozensets so the dataclasses stay hashable and immutable.
-3. Define `ValidationError(ValueError)` and `validate_food(food)` (also enforced on `Food` construction or validation helper) requiring non-empty `id` and `name`, valid `Role` and `DateType`, non-empty `shelf_life_source`, non-empty `shelf_life_days_by_storage` keys in `StorageType`, and non-negative integer shelf-life day values.
-4. Add unit tests in `tests/test_models.py` covering valid construction of every model, immutability, and rejection of missing/blank `shelf_life_source`, invalid roles/storage/date types, and negative shelf-life days.
-5. Change only `half_onion/models.py` and `tests/test_models.py`, using only the Python 3.8+ standard library (no network, no UI, no secrets).
-6. `python -S -B -m unittest discover -s tests -t .` passes.
+3. Include at least these fields, because PATCH_002 and PATCH_003 depend on them and cannot edit this file: `Food` (`id`, `name`, `role`, `category`, `tags`, `allergens`, `date_type`, `shelf_life_days_by_storage`, `shelf_life_source`); `ShelfItem` (`food_id`, `storage`, `amount`, `estimated_use_by`); `TemplateSlot` (`role`, `required`); `Template` (`id`, `name`, `family`, `slots`, `equipment`, `tags`); `Household` (`allergens`, `exclusions`, `equipment`, `staples`). Collections are tuples or frozensets so the dataclasses stay hashable and immutable.
+4. Define `ValidationError(ValueError)` and `validate_food(food)` (also enforced on `Food` construction or validation helper) requiring non-empty `id` and `name`, valid `Role` and `DateType`, non-empty `shelf_life_source`, non-empty `shelf_life_days_by_storage` keys in `StorageType`, and non-negative integer shelf-life day values.
+5. Add unit tests in `tests/test_models.py` covering valid construction of every model, immutability, and rejection of missing/blank `shelf_life_source`, invalid roles/storage/date types, and negative shelf-life days.
+6. Change only `half_onion/models.py` and `tests/test_models.py`, using only the Python 3.8+ standard library (no network, no UI, no secrets).
+7. `python -S -B -m unittest discover -s tests -t .` passes.
 
 ## Result
 
