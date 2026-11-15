@@ -1,7 +1,7 @@
 ---
 id: PATCH_002
 title: Implement shelf-life urgency calculation and hard dietary filters
-status: approved
+status: done
 created: 2026-11-15
 base_commit: 31ca4f431ff555c8d40aee6dead6b844b0c3c7a7
 base_branch: main
@@ -49,4 +49,8 @@ Everything except the two listed paths: `half_onion/models.py`, `tests/test_mode
 
 ## Result
 
-Not started.
+- Guarded commits `43babbf288c4de992f49af3f6556049ecb833ed1`
+- Check passed with exit code 0.
+- Review `20261115T130441Z-b7c8ae` with receipt SHA-256 `df3717b8dbca36b18bb8ec6c11513b4c991a950a59cc28061f141a708071f6c9`.
+- Repair rounds used 0.
+- Builder seat `codex-terra` and reviewer seat `copilot-reviewer`.
