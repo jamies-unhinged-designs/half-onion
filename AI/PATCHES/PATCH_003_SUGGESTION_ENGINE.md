@@ -1,7 +1,7 @@
 ---
 id: PATCH_003
 title: Implement deterministic Tonight dinner suggestion engine
-status: approved
+status: done
 created: 2026-11-15
 base_commit: 31ca4f431ff555c8d40aee6dead6b844b0c3c7a7
 base_branch: main
@@ -48,4 +48,8 @@ Everything except the two listed paths: `half_onion/models.py`, `half_onion/safe
 
 ## Result
 
-Not started.
+- Guarded commits `556b2372212b8934ac31dd6f1dd6f34787a534ea`
+- Check passed with exit code 0.
+- Review `20261115T132043Z-5db486` with receipt SHA-256 `9b8d38188dfdf3c54367d72c0185be504e03f8167c61f73511f3d9fa3b5fa6b3`.
+- Repair rounds used 0.
+- Builder seat `codex-terra` and reviewer seat `copilot-reviewer`.
