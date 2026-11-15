@@ -1,0 +1,15 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Common local OS metadata
+.DS_Store
+Thumbs.db
+
+# Python bytecode, test caches, and local virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
