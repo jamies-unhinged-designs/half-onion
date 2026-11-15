@@ -1,0 +1,48 @@
+{
+  "id": "half-onion-s1-c",
+  "repository": "github.com/jamiesgardenshop-design/half-onion",
+  "base_commit": "10f01271fd23e5a36764200608a0d6642a86a4db",
+  "allowed_paths": [
+    "half_onion/engine.py",
+    "tests/test_engine.py"
+  ],
+  "tasks": [
+    {
+      "task_id": "PATCH_003",
+      "allowed_paths": [
+        "half_onion/engine.py",
+        "tests/test_engine.py"
+      ],
+      "check_command": [
+        "python",
+        "-S",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "."
+      ]
+    }
+  ],
+  "allowed_seats": {
+    "builder": [
+      "codex-terra"
+    ],
+    "reviewer": [
+      "copilot-reviewer"
+    ]
+  },
+  "risk": "low",
+  "data_tier": "private-ok",
+  "spending_ceiling": 0,
+  "expires_at": "2026-11-28T00:00:00Z",
+  "revoked": false,
+  "approval": {
+    "who": "J - owner",
+    "when": "2026-11-15T13:17:49Z",
+    "content_digest": "fad498ee79964203b07f9486a849737b4df4edc1315aa32f3196c3a3da7611bb"
+  }
+}
