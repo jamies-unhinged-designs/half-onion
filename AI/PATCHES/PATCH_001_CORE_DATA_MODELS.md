@@ -1,7 +1,7 @@
 ---
 id: PATCH_001
 title: Define core food, shelf, template, and household models
-status: approved
+status: done
 created: 2026-11-15
 base_commit: 31ca4f431ff555c8d40aee6dead6b844b0c3c7a7
 base_branch: main
@@ -44,4 +44,8 @@ Everything except the two listed paths: `half_onion/__init__.py`, `tests/test_sm
 
 ## Result
 
-Not started.
+- Guarded commits `552201f59f6bcf0e311163b14c26f7cf4844dbd0`
+- Check passed with exit code 0.
+- Review `20261115T130224Z-dabfbf` with receipt SHA-256 `059a33306b741fbd498f200011bb49611af655d70dd463a350fb446800ebef09`.
+- Repair rounds used 0.
+- Builder seat `codex-terra` and reviewer seat `copilot-reviewer`.
