@@ -1,0 +1,90 @@
+{
+  "id": "half-onion-s1-a",
+  "repository": "github.com/jamiesgardenshop-design/half-onion",
+  "base_commit": "15ffbf39a92ab87f78f50e1a8b1eb3585a79b5bd",
+  "allowed_paths": [
+    "half_onion/models.py",
+    "tests/test_models.py",
+    "half_onion/safety.py",
+    "tests/test_safety.py",
+    "half_onion/engine.py",
+    "tests/test_engine.py"
+  ],
+  "tasks": [
+    {
+      "task_id": "PATCH_001",
+      "allowed_paths": [
+        "half_onion/models.py",
+        "tests/test_models.py"
+      ],
+      "check_command": [
+        "python",
+        "-S",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "."
+      ]
+    },
+    {
+      "task_id": "PATCH_002",
+      "allowed_paths": [
+        "half_onion/safety.py",
+        "tests/test_safety.py"
+      ],
+      "check_command": [
+        "python",
+        "-S",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "."
+      ]
+    },
+    {
+      "task_id": "PATCH_003",
+      "allowed_paths": [
+        "half_onion/engine.py",
+        "tests/test_engine.py"
+      ],
+      "check_command": [
+        "python",
+        "-S",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "."
+      ]
+    }
+  ],
+  "allowed_seats": {
+    "builder": [
+      "codex-terra"
+    ],
+    "reviewer": [
+      "copilot-reviewer"
+    ]
+  },
+  "risk": "low",
+  "data_tier": "private-ok",
+  "spending_ceiling": 0,
+  "expires_at": "2026-11-28T00:00:00Z",
+  "revoked": false,
+  "approval": {
+    "who": "J - owner",
+    "when": "2026-11-15T12:00:25Z",
+    "content_digest": "319fbcd8e30cff898914a18223912d1da994d464c6496fb810d50c004d8d0ac2"
+  }
+}
