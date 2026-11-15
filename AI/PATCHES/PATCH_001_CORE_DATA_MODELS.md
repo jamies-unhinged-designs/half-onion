@@ -1,0 +1,46 @@
+---
+id: PATCH_001
+title: Define core food, shelf, template, and household models
+status: draft
+created: 2026-11-15
+base_commit: 31ca4f431ff555c8d40aee6dead6b844b0c3c7a7
+base_branch: main
+risk: low
+depends_on: []
+---
+
+## Goal and authority
+
+Implement pure-Python 3.8+ standard-library data models and validation helpers in `half_onion/models.py` with unit tests in `tests/test_models.py`, covering the core entities from [ARCHITECTURE.md](../PLANS/ARCHITECTURE.md) §4 (Food, ShelfItem, TemplateSlot, Template, Household) and enforcing the §8 rule that every shelf-life value carries an explicit source.
+
+This task is drafted under [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md) and remains `status: draft` until explicitly approved by the owner.
+
+## Context and relevant decisions
+
+- [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md)
+- [Owner authorization](../DECISIONS/2026-11-15-owner-authorization.md)
+- [Architecture](../PLANS/ARCHITECTURE.md)
+- [AGENTS](../../AGENTS.md)
+- Currently only `half_onion/__init__.py` and `tests/test_smoke.py` exist.
+
+## In scope
+
+- `half_onion/models.py`
+- `tests/test_models.py`
+
+## Out of scope
+
+Everything except the two listed paths: `half_onion/__init__.py`, `tests/test_smoke.py`, urgency calculations, dietary filtering, suggestion ranking, network calls, UI, external packages, secrets, and Git mutations.
+
+## Acceptance criteria and checks
+
+1. Define enums or validated string constants for `Role` (`base`, `veg`, `protein`, `flavour`), `StorageType` (`fridge`, `freezer`, `pantry`), `DateType` (`use_by`, `best_before`), `ShelfAmount` (`full`, `half`, `a_little`), and `UrgencyState` (`green`, `amber`, `red`).
+2. Define immutable dataclasses (`frozen=True`) for `Food`, `ShelfItem`, `TemplateSlot`, `Template`, and `Household`, using only Python 3.8+ standard-library types (`dataclasses`, `datetime.date`, `enum`, `typing`).
+3. Define `ValidationError(ValueError)` and `validate_food(food)` (also enforced on `Food` construction or validation helper) requiring non-empty `id` and `name`, valid `Role` and `DateType`, non-empty `shelf_life_source`, non-empty `shelf_life_days_by_storage` keys in `StorageType`, and non-negative integer shelf-life day values.
+4. Add unit tests in `tests/test_models.py` covering valid construction of every model, immutability, and rejection of missing/blank `shelf_life_source`, invalid roles/storage/date types, and negative shelf-life days.
+5. Change only `half_onion/models.py` and `tests/test_models.py`, using only the Python 3.8+ standard library (no network, no UI, no secrets).
+6. `python -S -B -m unittest discover -s tests -t .` passes.
+
+## Result
+
+Not started (draft).
