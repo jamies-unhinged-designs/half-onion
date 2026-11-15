@@ -1,7 +1,7 @@
 ---
 id: PATCH_003
 title: Implement deterministic Tonight dinner suggestion engine
-status: draft
+status: approved
 created: 2026-11-15
 base_commit: 31ca4f431ff555c8d40aee6dead6b844b0c3c7a7
 base_branch: main
@@ -13,7 +13,7 @@ depends_on: [PATCH_002]
 
 Implement the pure deterministic dinner suggestion engine in `half_onion/engine.py` with unit tests in `tests/test_engine.py`, building on `half_onion/models.py` (`PATCH_001`) and `half_onion/safety.py` (`PATCH_002`).
 
-This task is drafted under [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md) and remains `status: draft` until explicitly approved by the owner.
+This task is drafted under [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md) and was approved on 2026-11-15 by the planning chat under the owner's 2026-11-15 authorization ([decision](../DECISIONS/2026-11-15-owner-authorization.md)).
 
 ## Context and relevant decisions
 
@@ -46,4 +46,4 @@ Everything except the two listed paths: `half_onion/models.py`, `half_onion/safe
 
 ## Result
 
-Not started (draft).
+Not started.
