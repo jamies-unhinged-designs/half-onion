@@ -1,7 +1,7 @@
 ---
 id: PATCH_004
 title: Command-line harness that prints Tonight suggestions for a shelf
-status: approved
+status: done
 created: 2026-12-02
 base_commit: c86d3ca8894417c47d5cf73c81c2061739360608
 base_branch: main
@@ -39,3 +39,11 @@ Everything else, including changes to `models.py`, `safety.py` or `engine.py`, r
 5. `tests/test_cli.py` builds a small demo data set in a temporary folder and covers: the text and JSON outputs, the default limit of 3, `--limit`, allergen/exclusion filtering visible in the output, an empty shelf, and each invalid-input case in 3.
 6. Change only the three in-scope files, using only the Python 3.8+ standard library.
 7. `python -S -B -m unittest discover -s tests -t .` passes.
+
+## Result
+
+- Guarded commits `d216657a6441425fc79fbe2828c50965e1594dcc`
+- Check passed with exit code 0.
+- Review `20261202T180604Z-663abd` with receipt SHA-256 `e25c953a4ad23729cc9ef5dbf24b389efaabc65407ad11885fe5d998b4addf9e`.
+- Repair rounds used 0.
+- Builder seat `codex-terra` and reviewer seat `copilot-reviewer`.
