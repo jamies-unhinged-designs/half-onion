@@ -15,8 +15,9 @@ Add the Phase 1 command-line harness from [ARCHITECTURE.md](../PLANS/ARCHITECTUR
 
 ## Context and relevant decisions
 
-- [Architecture](../PLANS/ARCHITECTURE.md) §8 Phase 1 ("a command-line harness that prints three suggestions for a given shelf").
-- [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md) rules still apply: Python 3.8+ standard library only, no network, no UI, no secrets.
+- [Stage 1 scope](../PLANS/STAGE_1_SCOPE.md) covers §8 Phase 1 "Data and engine, no interface", which includes the command-line harness; its rules apply (Python 3.8+ standard library only, no network, no UI, no secrets).
+- [Owner authorization](../DECISIONS/2026-11-15-owner-authorization.md); this task was approved by the owner in chat on 2026-12-02.
+- [AGENTS](../../AGENTS.md)
 - Builds on `half_onion/models.py`, `half_onion/safety.py` and `half_onion/engine.py` (PATCH_001–003) without changing them.
 
 ## In scope
