@@ -36,9 +36,8 @@ replaces.
   read on 11 December 2026. Leftovers within 48 hours, and cooked rice no more
   than one day in the fridge.
 - **South Africa** (`packs/za/manifest.json`): no local source added yet, so the
-  US baseline applies. Its leftovers figure (3 days) is longer than the UK's
-  (2 days); a reviewer should decide whether South Africa follows the stricter
-  one.
+  US baseline applies, including 3 days for leftovers. J decided on
+  11 December 2026 to keep the US 3 days rather than the UK's 2.
 
 ## Review
 

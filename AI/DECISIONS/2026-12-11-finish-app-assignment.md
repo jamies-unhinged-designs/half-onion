@@ -18,3 +18,10 @@ What it does not cover: publishing, store accounts, spending, making the
 repository public, choosing licences, or shipping household sync before an
 independent security review. Food-safety and allergen data still need the human
 sign-off the architecture requires.
+
+## Later decisions (relayed from J the same day)
+
+- Regions: UK and South Africa first, maybe Australia later.
+- Shelf-life data: J uploaded the FoodKeeper JSON; it is the US baseline, with
+  UK figures from the Food Standards Agency.
+- South Africa leftovers: keep the US figure of 3 days (J: "Keep 3 days").
