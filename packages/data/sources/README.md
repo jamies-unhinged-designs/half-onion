@@ -8,12 +8,13 @@ Every figure in a pack names its source, and the build fails without one.
 - **What:** the FoodKeeper data published by the US Department of Agriculture's
   Food Safety and Inspection Service, workbook `FMA-Data-v128.xlsx`, data
   version 128, modified 6 September 2018 (converted to JSON).
-- **Licence:** a work of the United States Government, so not subject to
-  copyright in the US (17 U.S.C. 105). The catalog.data.gov listing, which is
-  thought to mark it public domain, could not be opened from the build
-  environment, so that listing has not been checked. US government works may
-  still be protected in some other countries; a person should confirm the
-  position before public release.
+- **Licence:** the data.gov listing for "FSIS - FoodKeeper Data" (publisher:
+  Food Safety and Inspection Service) gives its licence as Creative Commons
+  CC0 1.0, a public domain dedication that applies worldwide, so it can be
+  used in the UK, South Africa and elsewhere. Checked on 11 December 2026 from
+  the archived listing at catalog-old.data.gov (catalog.data.gov itself is
+  blocked from the build environment). It is also a US government work
+  (17 U.S.C. 105).
 - **Credit:** "Shelf-life data from the USDA Food Safety and Inspection
   Service's FoodKeeper." USDA does not endorse Half Onion.
 - **Files:** `foodkeeper-extract.json` holds the product rows Half Onion uses,
@@ -33,7 +34,9 @@ and a test checks that an override is never longer than the US figure it
 replaces.
 
 - **UK** (`packs/gb/manifest.json`): Food Standards Agency guidance on gov.uk,
-  read on 11 December 2026. Leftovers within 48 hours, and cooked rice no more
+  read on 11 December 2026. GOV.UK content is under the Open Government
+  Licence v3.0; credit: "Contains public sector information licensed under the
+  Open Government Licence v3.0." Leftovers within 48 hours, and cooked rice no more
   than one day in the fridge.
 - **South Africa** (`packs/za/manifest.json`): no local source added yet, so the
   US baseline applies, including 3 days for leftovers. J decided on

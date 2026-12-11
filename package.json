@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Dinner from what you already have.",
+  "license": "MIT",
   "workspaces": [
     "packages/core",
     "packages/data",

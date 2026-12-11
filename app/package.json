@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Half Onion installable web app (wrapped for Android and iOS with Capacitor later).",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

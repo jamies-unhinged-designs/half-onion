@@ -47,5 +47,12 @@ translations, and [PRIVACY.md](./PRIVACY.md) for what the app stores.
 ## Credits
 
 Shelf-life data from the USDA Food Safety and Inspection Service's FoodKeeper
-(a US government work), with UK figures from the Food Standards Agency. See
+(CC0 1.0), with UK figures from the Food Standards Agency (contains public
+sector information licensed under the Open Government Licence v3.0). See
 [packages/data/sources/README.md](packages/data/sources/README.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Data from others keeps its own terms, listed in
+[NOTICE.md](NOTICE.md). The project's promises (free, no ads, no tracking) are
+in [CHARTER.md](CHARTER.md).
