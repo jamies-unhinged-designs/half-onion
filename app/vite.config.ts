@@ -9,7 +9,7 @@ function offlineServiceWorker(): Plugin {
     apply: 'build',
     generateBundle(_options, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
-      const assets = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', ...files];
+      const assets = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html', 'page.css', ...files];
       const version = files.join('|').length.toString(36) + '-' + files.length;
       const source = `// Generated at build time. Cache-first, so Half Onion works in aeroplane mode.
 const CACHE = 'half-onion-${version}';
@@ -23,6 +23,33 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('notificationclick', (e) => { e.notification.close(); e.waitUntil(self.clients.openWindow('./')); });
 `;
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+  };
+}
+
+/**
+ * Writes `_headers` for Cloudflare Pages: the same security policy as a header
+ * (which, unlike the meta tag, can also forbid framing) and caching rules.
+ */
+function hostingHeaders(sync: boolean, relay: string): Plugin {
+  return {
+    name: 'half-onion-headers',
+    apply: 'build',
+    generateBundle() {
+      const source = `# Generated at build time for Cloudflare Pages (see AI/PLANS/RELEASE_CHECKLIST.md).
+/*
+  Content-Security-Policy: ${contentSecurityPolicy(sync, relay)}; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`;
+      this.emitFile({ type: 'asset', fileName: '_headers', source });
     },
   };
 }
@@ -48,6 +75,6 @@ export default defineConfig({
     __HALF_ONION_SYNC__: JSON.stringify(SYNC),
     __HALF_ONION_RELAY__: JSON.stringify(RELAY),
   },
-  plugins: [svelte(), offlineServiceWorker(), securityPolicy(SYNC, RELAY)],
+  plugins: [svelte(), offlineServiceWorker(), securityPolicy(SYNC, RELAY), hostingHeaders(SYNC, RELAY)],
   build: { target: 'es2020', sourcemap: false, assetsInlineLimit: 0 },
 });

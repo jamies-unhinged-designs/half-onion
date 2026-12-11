@@ -25,3 +25,11 @@ test('no component uses inline styles, which the policy would block', () => {
     assert.doesNotMatch(markup, /\sstyle(=|:)/, `${file} has an inline style`);
   }
 });
+
+test('static pages carry no inline scripts or styles', () => {
+  const pub = join(import.meta.dirname, '..', 'public');
+  for (const file of readdirSync(pub).filter((f) => f.endsWith('.html'))) {
+    const html = readFileSync(join(pub, file), 'utf8');
+    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style|\sstyle=/, `${file} has inline code or styles`);
+  }
+});

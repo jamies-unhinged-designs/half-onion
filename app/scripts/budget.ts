@@ -19,3 +19,12 @@ if (total > limit) {
   console.error('over budget');
   process.exit(1);
 }
+
+// Hosting checks: Cloudflare Pages needs _headers, and the offline cache must
+// list only files the host actually serves (it does not serve _headers).
+const sw = readFileSync(join(dist, 'sw.js'), 'utf8');
+const headers = readFileSync(join(dist, '_headers'), 'utf8');
+if (sw.includes('"_headers"') || !sw.includes('"privacy.html"') || !headers.includes("frame-ancestors 'none'")) {
+  console.error('hosting files are wrong: check sw.js and _headers');
+  process.exit(1);
+}

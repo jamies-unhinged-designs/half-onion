@@ -102,6 +102,7 @@
   <section class="card">
     <h2>{t('more.about')}</h2>
     <p>{t('more.aboutText')}</p>
+    <p><a href="privacy.html">{t('more.privacy')}</a></p>
     <p>{t('more.safety')}</p>
     {#if !pack.reviewed}<p class="muted">{t('more.unreviewed')}</p>{/if}
     {#if pack.shelfLivesPending}<p class="muted">{t('more.noShelfLives')}</p>{:else}<p class="muted">{t('more.shelfSource')}</p>{/if}

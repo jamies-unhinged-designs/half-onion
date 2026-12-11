@@ -150,6 +150,7 @@ const en = {
   'more.noShelfLives': 'Default shelf lives are not included yet, so Half Onion uses the dates you enter.',
   'more.shelfSource': 'Suggested dates come from the US Department of Agriculture’s FoodKeeper data, using the shortest time it lists. A date on the pack always wins.',
   'more.editSetup': 'Change answers',
+  'more.privacy': 'Privacy policy',
   'sync.title': 'Share with your household',
   'sync.unreviewed': 'Test feature. It has not had its security review yet, so only try it with test data.',
   'sync.intro': 'Share your list, shelf and leftovers with people you live with. Everything is encrypted on this device before it leaves.',
