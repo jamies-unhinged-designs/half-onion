@@ -1,0 +1,14 @@
+{
+  "id": "gb",
+  "version": "0.1.0",
+  "region": "GB",
+  "locale": "en-GB",
+  "currency": "GBP",
+  "currencySymbol": "£",
+  "pricePerBand": { "1": 1, "2": 2, "3": 4 },
+  "pricesNote": "Rough value of a typical portion in pounds, used only for the conservative 'about' savings tally.",
+  "names": {},
+  "foods": [],
+  "templates": [],
+  "review": { "status": "unreviewed" }
+}

@@ -200,6 +200,23 @@ export function formatReason(s: Suggestion): string {
   return text;
 }
 
+/** The dinner's name with its slots filled, e.g. "Spinach soup". */
+export function renderName(template: Template, suggestion: Suggestion, foods: Food[] | Map<string, Food>): string {
+  const map = toFoodMap(foods);
+  const names = new Map<string, string>();
+  for (const f of suggestion.fills) {
+    const key = template.slots[f.slotIndex]?.key;
+    const name = map.get(f.foodId)?.name;
+    if (key && name) names.set(key, name);
+  }
+  let text = template.name.replace(/(\s+(?:with|and)\s+)?\{(\w+)\}/g, (_, joiner: string | undefined, key: string) => {
+    const name = names.get(key);
+    return name ? `${joiner ?? ''}${name.toLowerCase()}` : '';
+  }).replace(/\s{2,}/g, ' ').trim();
+  text = text.replace(/^(?:with|and)\s+/i, '');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** Method steps with each {key} replaced by the food that filled that slot. */
 export function renderSteps(template: Template, suggestion: Suggestion, foods: Food[] | Map<string, Food>): string[] {
   const map = toFoodMap(foods);

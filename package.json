@@ -1,6 +1,7 @@
 {
   "name": "half-onion",
   "private": true,
+  "type": "module",
   "description": "Dinner from what you already have.",
   "workspaces": [
     "packages/core",

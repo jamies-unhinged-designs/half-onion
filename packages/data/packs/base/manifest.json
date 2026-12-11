@@ -1,0 +1,10 @@
+{
+  "id": "base",
+  "version": "0.1.0",
+  "locale": "en",
+  "description": "Foods and templates shared by every region. Region packs add names, prices and local foods.",
+  "review": {
+    "status": "unreviewed",
+    "note": "Allergens, date types and recipes were drafted by an AI agent and need human review before public release (ARCHITECTURE.md §7, §8). No shelf lives are included yet: every shelf life must come from a cited official source."
+  }
+}

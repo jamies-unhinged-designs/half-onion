@@ -39,3 +39,14 @@ test('a few hundred candidates take well under 50 ms', () => {
   for (let i = 0; i < 20; i++) suggestDinners({ shelf, foods, templates: many, household: h, today: '2026-11-15' });
   assert.ok((performance.now() - start) / 20 < 50);
 });
+
+test('dinner names fill their slots and drop empty ones', async () => {
+  const { renderName } = await import('../src/index.ts');
+  const t: Template = { ...frittata, name: '{veg} frittata with {egg}' };
+  const shelf = [{ foodId: 'spinach', storage: 'fridge' as const, amount: 'full' as const, useBy: '2026-11-16' }];
+  const [s] = suggestDinners({ shelf, foods, templates: [t], household: h, today: '2026-11-15' });
+  assert.equal(renderName(t, s, foods), 'Spinach frittata with eggs');
+  const lone: Template = { ...frittata, name: 'Jacket potatoes with {missing}' , slots: [...frittata.slots, { role: 'base', required: false, key: 'missing' }] };
+  const [s2] = suggestDinners({ shelf, foods, templates: [lone], household: h, today: '2026-11-15' });
+  assert.equal(renderName(lone, s2, foods), 'Jacket potatoes');
+});
