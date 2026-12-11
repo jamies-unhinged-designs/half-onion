@@ -1,7 +1,7 @@
 // Household state on this device, and the pure changes the app makes to it.
 // Kept free of Svelte so it can be tested with node --test.
 import {
-  addDays, daysBetween, freezeItem, recordEvent, type Amount, type Food, type IsoDate, type ShelfEvent,
+  addDays, daysBetween, defaultStorage, freezeItem, recordEvent, type Amount, type Food, type IsoDate, type ShelfEvent,
   type ShelfItem, type Storage, type Suggestion,
 } from '@half-onion/core';
 
@@ -30,6 +30,8 @@ export interface ListItem {
   note?: string;
   addedOn: IsoDate;
   tickedOn?: IsoDate;
+  /** The shelf item made when this was ticked, so unticking can take it back off. */
+  shelfItemId?: string;
 }
 
 export interface Leftover {
@@ -162,6 +164,81 @@ export function resolveLeftover(state: AppState, id: string, type: 'used' | 'bin
   const days = daysBetween(today, left.useBy);
   const event: ShelfEvent = { type, foodId: `leftover:${left.templateId}`, at: today, rescued: type === 'used' && days >= 0 && days <= 2 };
   return { ...state, leftovers: state.leftovers.filter((l) => l.id !== id), events: [...state.events, event] };
+}
+
+// --- Shopping list -------------------------------------------------------
+
+/** Adds to the list, unless the same food or text is already waiting there. */
+export function addListItem(state: AppState, entry: { foodId?: string; text: string; note?: string }, today: IsoDate): AppState {
+  const text = entry.text.trim();
+  if (!text) return state;
+  const key = (i: { foodId?: string; text: string }) => i.foodId ?? i.text.trim().toLowerCase();
+  if (state.list.some((i) => !i.tickedOn && key(i) === key({ ...entry, text }))) return state;
+  const item: ListItem = { id: newId(), text, addedOn: today };
+  if (entry.foodId) item.foodId = entry.foodId;
+  if (entry.note?.trim()) item.note = entry.note.trim();
+  return { ...state, list: [...state.list, item] };
+}
+
+export function removeListItem(state: AppState, id: string): AppState {
+  return { ...state, list: state.list.filter((i) => i.id !== id) };
+}
+
+/**
+ * What ticking a food does to the shelf: nothing for staples, dry goods and free text;
+ * a shelf item with the sourced date when the pack has one; otherwise ask for the pack date.
+ */
+export type ShelfPlan = { kind: 'none' } | { kind: 'auto'; storage: Storage; useBy: IsoDate } | { kind: 'ask'; storage: Storage };
+
+export function shelfPlan(food: Food | undefined, staples: string[], today: IsoDate, perishable: (f: Food) => boolean): ShelfPlan {
+  if (!food || staples.includes(food.id) || !perishable(food)) return { kind: 'none' };
+  let storage: Storage = 'fridge';
+  try { storage = defaultStorage(food); } catch { /* no sourced life: fridge, and ask for the date */ }
+  const days = food.shelfLifeDays[storage];
+  return days === undefined ? { kind: 'ask', storage } : { kind: 'auto', storage, useBy: addDays(today, days) };
+}
+
+/** Ticks an item off. With a shelf entry, the food goes onto the shelf in the same step. */
+export function tickListItem(state: AppState, id: string, today: IsoDate, toShelf?: { storage: Storage; useBy: IsoDate }): AppState {
+  const item = state.list.find((i) => i.id === id);
+  if (!item || item.tickedOn) return state;
+  let next = state;
+  let shelfItemId: string | undefined;
+  if (toShelf && item.foodId) {
+    shelfItemId = newId();
+    next = { ...next, shelf: [...next.shelf, { foodId: item.foodId, storage: toShelf.storage, amount: 'full', useBy: toShelf.useBy, origin: 'list', addedOn: today, id: shelfItemId }] };
+  }
+  const ticked: ListItem = { ...item, tickedOn: today };
+  if (shelfItemId) ticked.shelfItemId = shelfItemId;
+  return { ...next, list: next.list.map((i) => (i.id === id ? ticked : i)) };
+}
+
+/** Unticks, and takes back the shelf item the tick made if it is still there. */
+export function untickListItem(state: AppState, id: string): AppState {
+  const item = state.list.find((i) => i.id === id);
+  if (!item?.tickedOn) return state;
+  const { tickedOn: _t, shelfItemId, ...rest } = item;
+  return {
+    ...state,
+    shelf: shelfItemId ? state.shelf.filter((s) => s.id !== shelfItemId) : state.shelf,
+    list: state.list.map((i) => (i.id === id ? rest : i)),
+  };
+}
+
+export function clearTicked(state: AppState): AppState {
+  return { ...state, list: state.list.filter((i) => !i.tickedOn) };
+}
+
+/** "Just shopped": foods tapped on the grid go straight onto the shelf. */
+export function justShopped(state: AppState, entries: { foodId: string; storage: Storage; useBy: IsoDate }[], today: IsoDate): AppState {
+  const added = entries.map((e) => ({ ...e, amount: 'full' as const, origin: 'just_shopped' as const, addedOn: today, id: newId() }));
+  return { ...state, shelf: [...state.shelf, ...added] };
+}
+
+/** Days left on the soonest shelf item of this food, for a "you have some" hint. */
+export function onShelf(state: AppState, foodId: string, today: IsoDate): number | null {
+  const days = state.shelf.filter((s) => s.foodId === foodId).map((s) => daysBetween(today, s.useBy));
+  return days.length ? Math.min(...days) : null;
 }
 
 /** Quick pick: the foods tapped become stand-in shelf items that need using today. */

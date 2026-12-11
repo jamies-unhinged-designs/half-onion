@@ -7,10 +7,11 @@
   import Tonight from './components/Tonight.svelte';
   import Shelf from './components/Shelf.svelte';
   import More from './components/More.svelte';
+  import List from './components/List.svelte';
 
-  type Tab = 'tonight' | 'shelf' | 'more';
+  type Tab = 'tonight' | 'shelf' | 'list' | 'more';
   let tab = $state<Tab>('tonight');
-  const tabs: Tab[] = ['tonight', 'shelf', 'more'];
+  const tabs: Tab[] = ['tonight', 'shelf', 'list', 'more'];
 
   $effect(() => setLocale(store.pack.locale));
 
@@ -36,7 +37,7 @@
 {#if !store.state.setupDone}
   <Onboarding />
 {:else}
-  {#if tab === 'tonight'}<Tonight />{:else if tab === 'shelf'}<Shelf />{:else}<More />{/if}
+  {#if tab === 'tonight'}<Tonight />{:else if tab === 'shelf'}<Shelf />{:else if tab === 'list'}<List />{:else}<More />{/if}
   <nav aria-label="Main">
     {#each tabs as name (name)}
       <button type="button" aria-current={tab === name ? 'page' : undefined} onclick={() => (tab = name)}>{t(`nav.${name}`)}</button>

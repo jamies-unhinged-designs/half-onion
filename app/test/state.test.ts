@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPack } from '@half-onion/data';
 import {
-  addItem, addLeftover, cook, exportData, importData, initialState, parseState, quickPickShelf,
-  resolveItem, resolveLeftover, staleItems, type AppState,
+  addItem, addLeftover, addListItem, clearTicked, cook, exportData, importData, initialState, justShopped, onShelf,
+  parseState, quickPickShelf, resolveItem, resolveLeftover, shelfPlan, staleItems, tickListItem, untickListItem, type AppState,
 } from '../src/lib/state.ts';
-import { tonight } from '../src/lib/suggest.ts';
+import { isPerishable, tonight } from '../src/lib/suggest.ts';
 import { planReminder } from '../src/lib/reminders.ts';
 import { t, hasKey } from '../src/lib/i18n.ts';
 import { reasonText } from '../src/lib/format.ts';
@@ -123,4 +123,45 @@ test('every key the components use exists in the message file', async () => {
   }
   assert.deepEqual(missing, []);
   assert.equal(t('days.n', { n: 3 }), '3 days left');
+});
+
+test('list: no duplicates while an item waits, free text allowed', () => {
+  let s = addListItem(setUp(), { foodId: 'spinach', text: 'Spinach' }, TODAY);
+  s = addListItem(s, { foodId: 'spinach', text: 'Spinach' }, TODAY);
+  s = addListItem(s, { text: '  Kitchen roll ' }, TODAY);
+  s = addListItem(s, { text: 'kitchen roll' }, TODAY);
+  s = addListItem(s, { text: '   ' }, TODAY);
+  assert.deepEqual(s.list.map((i) => i.text), ['Spinach', 'Kitchen roll']);
+});
+
+test('list: ticking a perishable puts it on the shelf with the sourced date; unticking takes it back', () => {
+  let s = addListItem(setUp(), { foodId: 'spinach', text: 'Spinach' }, TODAY);
+  const plan = shelfPlan(pack.foods.find((f) => f.id === 'spinach'), s.setup.staples, TODAY, isPerishable);
+  assert.deepEqual(plan, { kind: 'auto', storage: 'fridge', useBy: '2026-12-14' });
+  s = tickListItem(s, s.list[0].id, TODAY, plan.kind === 'auto' ? plan : undefined);
+  assert.equal(s.shelf.length, 1);
+  assert.equal(s.shelf[0].origin, 'list');
+  assert.equal(onShelf(s, 'spinach', TODAY), 3);
+  s = untickListItem(s, s.list[0].id);
+  assert.equal(s.shelf.length, 0);
+  assert.equal(s.list[0].tickedOn, undefined);
+  s = tickListItem(s, s.list[0].id, TODAY);
+  assert.equal(clearTicked(s).list.length, 0);
+});
+
+test('list: staples, dry goods and free text stay off the shelf; unsourced perishables ask for the date', () => {
+  const s = setUp();
+  const plan = (id: string) => shelfPlan(pack.foods.find((f) => f.id === id), s.setup.staples, TODAY, isPerishable);
+  assert.equal(plan('eggs').kind, 'none', 'a staple');
+  assert.equal(plan('pasta').kind, 'none', 'dry goods');
+  assert.equal(shelfPlan(undefined, s.setup.staples, TODAY, isPerishable).kind, 'none');
+  assert.deepEqual(plan('milk'), { kind: 'ask', storage: 'fridge' });
+  assert.deepEqual(plan('tomatoes'), { kind: 'ask', storage: 'fridge' }, 'never the freezer by default');
+  assert.equal((plan('bread') as { storage: string }).storage, 'pantry');
+});
+
+test('just shopped adds every tapped food to the shelf', () => {
+  const s = justShopped(setUp(), [{ foodId: 'chicken', storage: 'fridge', useBy: '2026-12-12' },
+    { foodId: 'milk', storage: 'fridge', useBy: '2026-12-16' }], TODAY);
+  assert.deepEqual(s.shelf.map((i) => [i.foodId, i.origin]), [['chicken', 'just_shopped'], ['milk', 'just_shopped']]);
 });

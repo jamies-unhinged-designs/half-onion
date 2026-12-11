@@ -38,3 +38,24 @@ test('a set-up household with spinach sees three dinners', async () => {
   assert.equal((html.match(/class="card dinner/g) ?? []).length, 3);
   assert.match(html, /uses spinach, 1 day left/);
 });
+
+test('the list screen draws waiting and bought items, and the staples row', async () => {
+  const { initialState } = await server.ssrLoadModule('/src/lib/state.ts');
+  const { localToday } = await server.ssrLoadModule('@half-onion/core');
+  const s = initialState('za');
+  s.setupDone = true;
+  s.setup.staples = ['maize_meal', 'eggs'];
+  s.list = [
+    { id: 'l1', foodId: 'spinach', text: 'Spinach', addedOn: localToday() },
+    { id: 'l2', text: 'Kitchen roll', addedOn: localToday(), tickedOn: localToday() },
+  ];
+  await renderWith(s);
+  const { render } = await server.ssrLoadModule('svelte/server');
+  const List = (await server.ssrLoadModule('/src/components/List.svelte')).default;
+  const html = render(List).body as string;
+  assert.match(html, /Shopping list/);
+  assert.match(html, /Tick off Spinach/);
+  assert.match(html, /<s[^>]*>Kitchen roll<\/s>/);
+  assert.match(html, /Running low on a staple\?/);
+  assert.match(html, /\+ Maize meal/);
+});

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, adjustedShelfLife, dayNumber, freezeItem, isIsoDate, newShelfItem, recordEvent, tally, urgency, type Food } from '../src/index.ts';
+import { addDays, adjustedShelfLife, dayNumber, defaultStorage, freezeItem, isIsoDate, newShelfItem, recordEvent, tally, urgency, type Food } from '../src/index.ts';
 
 const milk: Food = { id: 'milk', name: 'Milk', role: 'flavour', category: 'dairy', tags: ['dairy'], allergens: ['milk'],
   dateType: 'use_by', shelfLifeDays: { fridge: 7, freezer: 90 }, shelfLifeSource: 't', priceBand: 2 };
@@ -31,4 +31,12 @@ test('only last-two-day uses count, and the saving is halved', () => {
   const events = [recordEvent(item, 'used', '2026-11-21'), recordEvent(item, 'used', '2026-11-16'), recordEvent(item, 'binned', '2026-11-23')];
   assert.deepEqual(events.map((e) => e.rescued), [true, false, false]);
   assert.deepEqual(tally(events, new Map([['milk', milk]]), { 1: 1, 2: 2, 3: 4 }), { rescues: 1, binned: 1, aboutSaved: 1 });
+});
+
+test('the freezer is never a default unless the food says so', () => {
+  const tomatoes: Food = { ...milk, id: 'tomatoes', shelfLifeDays: { freezer: 56 } };
+  assert.throws(() => defaultStorage(tomatoes));
+  assert.equal(defaultStorage({ ...tomatoes, defaultStorage: 'freezer' }), 'freezer');
+  assert.equal(defaultStorage({ ...milk, shelfLifeDays: { pantry: 14, fridge: 14 }, defaultStorage: 'pantry' }), 'pantry');
+  assert.equal(defaultStorage(milk), 'fridge');
 });
