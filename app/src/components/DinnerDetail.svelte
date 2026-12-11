@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { renderName, renderSteps, type Suggestion } from '@half-onion/core';
+  import { addDays, renderName, renderSteps, type Suggestion } from '@half-onion/core';
   import { t } from '../lib/i18n.ts';
   import { daysFrom, daysLabel, missingText, reasonText } from '../lib/format.ts';
   import { addLeftover, cook } from '../lib/state.ts';
@@ -12,6 +12,7 @@
   let cooked = $state(false);
   let leftoverOpen = $state(false);
   let leftoverDate = $state<string | null>(null);
+  const leftoverSuggested = $derived(pack.leftovers ? addDays(store.today, pack.leftovers.fridgeDays) : null);
 
   function cookIt() {
     store.update((s) => cook(s, suggestion, store.today));
@@ -67,7 +68,7 @@
       <section class="card">
         <h2>{t('leftover.title')}</h2>
         <p class="muted">{t('leftover.hint')}</p>
-        <DateChoice today={store.today} bind:value={leftoverDate} quickDays={[0, 1]} />
+        <DateChoice today={store.today} bind:value={leftoverDate} suggested={leftoverSuggested} quickDays={[0, 1]} />
         <div class="row" style="margin-top:0.75rem">
           <button type="button" class="primary" disabled={!leftoverDate} onclick={saveLeftover}>{t('add.save')}</button>
           <button type="button" onclick={() => (leftoverOpen = false)}>{t('add.cancel')}</button>

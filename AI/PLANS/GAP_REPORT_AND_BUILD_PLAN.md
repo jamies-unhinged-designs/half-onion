@@ -84,11 +84,11 @@ shared scenarios.
 
 ## Decisions only J can make
 
-- **Shelf-life data.** Allow `catalog.data.gov` (and the FSIS host it links to)
-  in this project's network settings, or download the FoodKeeper JSON and add
-  it to the project, so real shelf lives can be sourced.
-- **First region.** The design says one region pack first. FoodKeeper is US
-  data; a UK pack would need a UK source.
+- **Shelf-life data.** Answered 11 Dec 2026: J uploaded the FoodKeeper JSON.
+  It is the US baseline; UK figures from the Food Standards Agency override it
+  (packages/data/sources/README.md).
+- **First region.** Answered 11 Dec 2026: UK and South Africa, maybe Australia
+  later.
 - **Food-safety reviewer.** The design requires a human sign-off on anything
   touching allergens, shelf lives or encryption.
 - **Publishing and costs.** Google Play developer account (one-off fee), Apple

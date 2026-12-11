@@ -3,8 +3,9 @@ import { addDays } from './dates.ts';
 import { isRescueEligible } from './safety.ts';
 import type { Amount, Food, IsoDate, ShelfItem, Storage } from './types.ts';
 
-/** Where a food goes by default: fridge if it has a fridge life, else pantry, else freezer. */
+/** Where a food goes by default: its stated storage, else fridge, pantry, freezer in that order. */
 export function defaultStorage(food: Food): Storage {
+  if (food.defaultStorage && food.shelfLifeDays[food.defaultStorage] !== undefined) return food.defaultStorage;
   for (const s of ['fridge', 'pantry', 'freezer'] as const) {
     if (food.shelfLifeDays[s] !== undefined) return s;
   }

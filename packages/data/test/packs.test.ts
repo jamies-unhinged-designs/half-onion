@@ -31,8 +31,9 @@ test('a shelf life without a source fails validation', () => {
 
 test('pack files stay inside the 1 MB budget', () => {
   let bytes = 0;
-  for (const f of ['base/foods.json', 'base/templates.json', 'gb/manifest.json', 'za/manifest.json']) {
-    bytes += statSync(new URL(`../packs/${f}`, import.meta.url)).size;
+  for (const f of ['packs/base/foods.json', 'packs/base/templates.json', 'packs/gb/manifest.json',
+    'packs/za/manifest.json', 'sources/foodkeeper-map.json', 'sources/foodkeeper-extract.json']) {
+    bytes += statSync(new URL(`../${f}`, import.meta.url)).size;
   }
   assert.ok(bytes < 1_000_000, `${bytes} bytes`);
 });

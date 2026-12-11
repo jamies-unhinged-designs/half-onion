@@ -5,10 +5,40 @@
   "locale": "en-GB",
   "currency": "GBP",
   "currencySymbol": "£",
-  "pricePerBand": { "1": 1, "2": 2, "3": 4 },
+  "pricePerBand": {
+    "1": 1,
+    "2": 2,
+    "3": 4
+  },
   "pricesNote": "Rough value of a typical portion in pounds, used only for the conservative 'about' savings tally.",
   "names": {},
   "foods": [],
   "templates": [],
-  "review": { "status": "unreviewed" }
+  "leftovers": {
+    "fridgeDays": 2,
+    "source": "Food Standards Agency, 'How to chill, freeze and defrost food safely' (gov.uk, page updated 7 Sep 2026): eat leftovers within 48 hours"
+  },
+  "shelfLives": {
+    "cooked_rice": {
+      "days": {
+        "fridge": 1
+      },
+      "source": "Food Standards Agency, 'Home food fact checker' (gov.uk, updated 21 Aug 2026): keep cooked rice in the fridge for no more than one day"
+    },
+    "roast_veg": {
+      "days": {
+        "fridge": 2
+      },
+      "source": "Food Standards Agency, 'How to chill, freeze and defrost food safely' (gov.uk, page updated 7 Sep 2026): eat leftovers within 48 hours"
+    },
+    "cooked_chicken": {
+      "days": {
+        "fridge": 2
+      },
+      "source": "Food Standards Agency, 'How to chill, freeze and defrost food safely' (gov.uk, page updated 7 Sep 2026): eat leftovers within 48 hours (home-cooked; follow the use-by date on shop-bought)"
+    }
+  },
+  "review": {
+    "status": "unreviewed"
+  }
 }

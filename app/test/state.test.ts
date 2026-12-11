@@ -62,14 +62,22 @@ test('a vegan household with milk on the shelf never gets it suggested', () => {
 
 test('freezing without a sourced freezer life needs a date; binning is not a rescue', () => {
   let s = setUp();
-  s = addItem(s, { foodId: 'chicken', storage: 'fridge', amount: 'full', useBy: '2026-12-12', origin: 'manual' }, TODAY);
+  s = addItem(s, { foodId: 'eggs', storage: 'fridge', amount: 'full', useBy: '2026-12-12', origin: 'manual' }, TODAY);
   const id = s.shelf[0].id;
-  assert.equal(resolveItem(s, id, 'frozen', TODAY, pack.foods.find((f) => f.id === 'chicken')), s);
+  assert.equal(resolveItem(s, id, 'frozen', TODAY, pack.foods.find((f) => f.id === 'eggs')), s);
   const frozen = resolveItem(s, id, 'frozen', TODAY, undefined, '2027-02-01');
   assert.equal(frozen.shelf[0].storage, 'freezer');
   const binned = resolveItem(s, id, 'binned', TODAY, undefined);
   assert.equal(binned.shelf.length, 0);
   assert.equal(binned.events[0].rescued, false);
+});
+
+test('freezing with a sourced freezer life sets the date from it', () => {
+  let s = setUp();
+  s = addItem(s, { foodId: 'chicken', storage: 'fridge', amount: 'full', useBy: '2026-12-12', origin: 'manual' }, TODAY);
+  const frozen = resolveItem(s, s.shelf[0].id, 'frozen', TODAY, pack.foods.find((f) => f.id === 'chicken'));
+  assert.equal(frozen.shelf[0].storage, 'freezer');
+  assert.equal(frozen.shelf[0].useBy, '2027-08-20');
 });
 
 test('leftovers are kept and resolved', () => {

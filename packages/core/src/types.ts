@@ -38,6 +38,8 @@ export interface Food {
   /** Days of safe life by storage. Every value must be backed by shelfLifeSource. */
   shelfLifeDays: Partial<Record<Storage, number>>;
   shelfLifeSource: string;
+  /** Where the food usually goes when added, if not the first storage with a life. */
+  defaultStorage?: Storage;
   /** Rough price of a typical portion, 1 (cheap) to 3 (dear). Optional. */
   priceBand?: 1 | 2 | 3;
 }

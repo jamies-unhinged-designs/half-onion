@@ -114,6 +114,7 @@ const en = {
   'more.safety': 'Half Onion supports your judgement; it does not certify that food is safe. Use-by dates are hard limits. Best-before means check it. Always check labels for allergens.',
   'more.unreviewed': 'Preview: recipes, allergens and food data have not had their human safety review yet.',
   'more.noShelfLives': 'Default shelf lives are not included yet, so Half Onion uses the dates you enter.',
+  'more.shelfSource': 'Suggested dates come from the US Department of Agriculture’s FoodKeeper data, using the shortest time it lists. A date on the pack always wins.',
   'more.editSetup': 'Change answers',
   'day.0': 'Sunday', 'day.1': 'Monday', 'day.2': 'Tuesday', 'day.3': 'Wednesday', 'day.4': 'Thursday', 'day.5': 'Friday', 'day.6': 'Saturday',
   'day.none': 'Not set',

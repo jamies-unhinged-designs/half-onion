@@ -83,7 +83,7 @@
     <p>{t('more.aboutText')}</p>
     <p>{t('more.safety')}</p>
     {#if !pack.reviewed}<p class="muted">{t('more.unreviewed')}</p>{/if}
-    {#if pack.shelfLivesPending}<p class="muted">{t('more.noShelfLives')}</p>{/if}
+    {#if pack.shelfLivesPending}<p class="muted">{t('more.noShelfLives')}</p>{:else}<p class="muted">{t('more.shelfSource')}</p>{/if}
     <p class="muted">Pack {pack.version}</p>
   </section>
 </main>
