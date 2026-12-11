@@ -6,6 +6,8 @@
   "workspaces": [
     "packages/core",
     "packages/data",
+    "packages/sync",
+    "packages/relay",
     "app"
   ],
   "scripts": {
