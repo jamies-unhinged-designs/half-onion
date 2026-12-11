@@ -8,6 +8,7 @@
   import { store } from '../lib/store.svelte.ts';
   import DateChoice from './DateChoice.svelte';
   import JustShopped from './JustShopped.svelte';
+  import ShopLighter from './ShopLighter.svelte';
 
   let text = $state('');
   let asking = $state<string | null>(null);
@@ -118,6 +119,8 @@
         </li>
       {/each}
     </ul>
+
+    <ShopLighter />
 
     {#if staplesToAdd.length}
       <h2>{t('list.staples')}</h2>

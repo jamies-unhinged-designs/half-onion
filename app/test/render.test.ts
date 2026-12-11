@@ -59,3 +59,23 @@ test('the list screen draws waiting and bought items, and the staples row', asyn
   assert.match(html, /Running low on a staple\?/);
   assert.match(html, /\+ Maize meal/);
 });
+
+test('on use-up night Tonight leads with the clear-the-fridge dinner and the shop-lighter list', async () => {
+  const { initialState } = await server.ssrLoadModule('/src/lib/state.ts');
+  const { weekday } = await server.ssrLoadModule('/src/lib/rituals.ts');
+  const { localToday, addDays } = await server.ssrLoadModule('@half-onion/core');
+  const today = localToday();
+  const s = initialState('gb');
+  s.setupDone = true;
+  s.setup.staples = ['rice', 'eggs', 'onions', 'tinned_tomatoes'];
+  s.setup.shoppingDay = weekday(addDays(today, 1));
+  s.shelf = [
+    { id: 'a', foodId: 'spinach', storage: 'fridge', amount: 'full', useBy: addDays(today, 1), addedOn: today },
+    { id: 'b', foodId: 'carrots', storage: 'fridge', amount: 'full', useBy: addDays(today, 10), addedOn: today },
+  ];
+  const html = await renderWith(s);
+  assert.match(html, /Use-up night/);
+  assert.match(html, /Shop lighter/);
+  assert.match(html, /Carrots: you still have some/);
+  assert.equal((html.match(/class="card dinner/g) ?? []).length, 3);
+});

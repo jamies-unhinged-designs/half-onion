@@ -3,6 +3,7 @@
 // is open or installed; the Capacitor build uses the platform's local notifications.
 import { daysBetween, type IsoDate } from '@half-onion/core';
 import type { AppState } from './state.ts';
+import { isUseUpNight } from './rituals.ts';
 
 export interface ReminderPlan {
   at: Date;
@@ -17,11 +18,15 @@ export function planReminder(state: AppState, foodName: (id: string) => string, 
     .map((s) => ({ s, days: daysBetween(today, s.useBy) }))
     .filter(({ days }) => days >= 0 && days <= 1)
     .sort((a, b) => a.days - b.days);
-  if (urgent.length === 0) return null;
+  const useUp = isUseUpNight(state, today) && state.shelf.some((s) => s.storage !== 'freezer');
+  if (urgent.length === 0 && !useUp) return null;
   const [h, m] = state.setup.dinnerTime.split(':').map(Number);
   const at = new Date(now);
   at.setHours(h || 17, m || 0, 0, 0);
   if (at <= now) return null; // today's slot has passed; one a day at most
+  if (urgent.length === 0) {
+    return { at, title: 'Half Onion', body: 'Use-up night: one dinner to clear the fridge before tomorrow’s shop.' };
+  }
   const names = [...new Set(urgent.map(({ s }) => foodName(s.foodId)))].slice(0, 2);
   const days = urgent[0].days;
   return {

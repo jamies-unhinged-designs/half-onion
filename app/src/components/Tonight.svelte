@@ -4,6 +4,8 @@
   import { quickPickShelf, resolveLeftover } from '../lib/state.ts';
   import { daysFrom, daysLabel } from '../lib/format.ts';
   import { perishables, tonight } from '../lib/suggest.ts';
+  import { isUseUpNight, useUpDinner } from '../lib/rituals.ts';
+  import ShopLighter from './ShopLighter.svelte';
   import { store } from '../lib/store.svelte.ts';
   import DinnerCard from './DinnerCard.svelte';
   import DinnerDetail from './DinnerDetail.svelte';
@@ -14,7 +16,10 @@
   let open = $state<Suggestion | null>(null);
 
   const shelf = $derived(usePicked ? quickPickShelf(picked, store.today) : store.state.shelf);
-  const suggestions = $derived(tonight(store.state, store.pack, store.today, shelf));
+  const useUp = $derived(!usePicked && store.state.shelf.length > 0 && isUseUpNight(store.state, store.today)
+    ? useUpDinner(tonight(store.state, store.pack, store.today, shelf, 20)) : null);
+  const suggestions = $derived(tonight(store.state, store.pack, store.today, shelf)
+    .filter((s) => s.templateId !== useUp?.templateId).slice(0, useUp ? 2 : 3));
   const foods = $derived(perishables(store.pack).filter((f) => f.role !== 'base' || f.tags.includes('cooked')));
 
   function toggle(id: string) {
@@ -41,6 +46,14 @@
     <h1>{t('tonight.title')}</h1>
     {#if store.state.shelf.length === 0 && !usePicked}
       <p class="muted">{t('tonight.empty')}</p>
+    {/if}
+    {#if useUp}
+      <section aria-labelledby="useup-title">
+        <h2 id="useup-title">{t('useup.title')}</h2>
+        <p class="muted">{t('useup.hint')}</p>
+        <DinnerCard suggestion={useUp} onopen={() => (open = useUp)} />
+        <ShopLighter />
+      </section>
     {/if}
     {#each store.state.leftovers as left (left.id)}
       <section class="card">

@@ -2,11 +2,13 @@
   import { tally } from '@half-onion/core';
   import { t } from '../lib/i18n.ts';
   import { money } from '../lib/format.ts';
+  import { weeklyRecap } from '../lib/rituals.ts';
   import { exportData, importData, initialState } from '../lib/state.ts';
   import { store } from '../lib/store.svelte.ts';
 
   let message = $state('');
   const pack = $derived(store.pack);
+  const week = $derived(weeklyRecap(store.state, pack, store.today));
   const totals = $derived(tally(store.state.events, new Map(pack.foods.map((f) => [f.id, f])), pack.prices));
 
   function download() {
@@ -45,6 +47,12 @@
 
 <main class="stack">
   <h1>{t('more.title')}</h1>
+
+  <section class="card" aria-labelledby="recap-title">
+    <h2 id="recap-title">{t('recap.title')}</h2>
+    <p>{t('recap.line', { dinners: week.dinners, rescues: week.rescues, binned: week.binned })}</p>
+    <p><strong>{t('more.saved', { money: money(week.aboutSaved, pack.currency, pack.locale) })}</strong></p>
+  </section>
 
   <section class="card">
     <p class="big">{totals.rescues} <span class="muted">{t('more.rescued')}</span></p>
