@@ -13,3 +13,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+
+# Node and build output
+node_modules/
+dist/

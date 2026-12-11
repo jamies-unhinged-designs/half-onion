@@ -108,6 +108,13 @@ Run the unit test suite with:
 python -S -B -m unittest discover -s tests -t .
 ```
 
+From Stage 2 the TypeScript workspace is checked as well (Node 22.18 or newer);
+`npm test` runs the Python tests, the TypeScript tests and the type check:
+
+```sh
+npm ci && npm test
+```
+
 ## Handoffs and task completion
 
 - Create or update `AI/CURRENT_HANDOFF.md` only when useful current orientation
