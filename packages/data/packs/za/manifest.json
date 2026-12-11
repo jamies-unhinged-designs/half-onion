@@ -1,0 +1,308 @@
+{
+ "id": "za",
+ "version": "0.1.0",
+ "region": "ZA",
+ "locale": "en-ZA",
+ "currency": "ZAR",
+ "currencySymbol": "R",
+ "pricePerBand": {
+  "1": 15,
+  "2": 35,
+  "3": 70
+ },
+ "pricesNote": "Rough value of a typical portion in rand, used only for the conservative 'about' savings tally.",
+ "names": {
+  "courgettes": "Baby marrows",
+  "aubergine": "Brinjal",
+  "sweetcorn": "Mealies (sweetcorn)",
+  "peppers": "Green or red peppers",
+  "chilli": "Chillies",
+  "beef_mince": "Beef mince",
+  "spring_onions": "Spring onions",
+  "coriander": "Dhania (coriander)"
+ },
+ "foods": [
+  {
+   "id": "maize_meal",
+   "name": "Maize meal",
+   "role": "base",
+   "category": "grain",
+   "tags": [
+    "maize",
+    "grain"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "samp",
+   "name": "Samp",
+   "role": "base",
+   "category": "grain",
+   "tags": [
+    "maize",
+    "grain"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "boerewors",
+   "name": "Boerewors",
+   "role": "protein",
+   "category": "meat",
+   "tags": [
+    "meat",
+    "sausage"
+   ],
+   "allergens": [
+    "sulphites"
+   ],
+   "dateType": "use_by",
+   "priceBand": 2
+  },
+  {
+   "id": "sugar_beans",
+   "name": "Sugar beans",
+   "role": "protein",
+   "category": "pulse",
+   "tags": [
+    "pulse",
+    "bean"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "chakalaka",
+   "name": "Chakalaka",
+   "role": "flavour",
+   "category": "tin",
+   "tags": [
+    "sauce",
+    "spice",
+    "tomato"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "chutney",
+   "name": "Fruit chutney",
+   "role": "flavour",
+   "category": "jar",
+   "tags": [
+    "sauce",
+    "fruit"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "morogo",
+   "name": "Morogo (wild spinach)",
+   "role": "veg",
+   "category": "veg",
+   "tags": [
+    "leaf",
+    "soft"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  },
+  {
+   "id": "gem_squash",
+   "name": "Gem squash",
+   "role": "veg",
+   "category": "veg",
+   "tags": [
+    "firm"
+   ],
+   "allergens": [],
+   "dateType": "best_before",
+   "priceBand": 1
+  }
+ ],
+ "templates": [
+  {
+   "id": "pap_and_gravy",
+   "name": "Pap with {protein} and tomato gravy",
+   "family": "pap",
+   "slots": [
+    {
+     "role": "base",
+     "required": true,
+     "key": "base",
+     "acceptedTags": [
+      "maize"
+     ]
+    },
+    {
+     "role": "protein",
+     "required": false,
+     "key": "protein"
+    },
+    {
+     "role": "flavour",
+     "required": true,
+     "key": "sauce",
+     "acceptedTags": [
+      "tomato"
+     ]
+    },
+    {
+     "role": "veg",
+     "required": false,
+     "key": "veg",
+     "acceptedTags": [
+      "leaf",
+      "soft",
+      "allium"
+     ]
+    }
+   ],
+   "equipment": [
+    "hob"
+   ],
+   "tags": [],
+   "staplesNeeded": [
+    "oil",
+    "salt"
+   ],
+   "timeMinutes": 30,
+   "steps": [
+    "Bring salted water to the boil and whisk in the {base}, about 100 g per person, then cover and cook on low for 20 minutes, stirring now and then.",
+    "Meanwhile soften an onion, add the {sauce} and the {veg}, and simmer into a gravy.",
+    "Cook the {protein} through and serve on the pap with the gravy."
+   ]
+  },
+  {
+   "id": "bobotie",
+   "name": "{protein} bobotie",
+   "family": "bobotie",
+   "slots": [
+    {
+     "role": "protein",
+     "required": true,
+     "key": "protein",
+     "acceptedTags": [
+      "mince",
+      "lentil",
+      "bean"
+     ]
+    },
+    {
+     "role": "protein",
+     "required": true,
+     "key": "egg",
+     "acceptedTags": [
+      "egg"
+     ]
+    },
+    {
+     "role": "flavour",
+     "required": false,
+     "key": "flavour",
+     "acceptedTags": [
+      "fruit",
+      "spice",
+      "paste"
+     ]
+    },
+    {
+     "role": "veg",
+     "required": false,
+     "key": "veg",
+     "acceptedTags": [
+      "allium",
+      "root"
+     ]
+    }
+   ],
+   "equipment": [
+    "hob",
+    "oven"
+   ],
+   "tags": [],
+   "staplesNeeded": [
+    "curry powder",
+    "bread or breadcrumbs",
+    "milk or a dairy-free alternative"
+   ],
+   "timeMinutes": 60,
+   "steps": [
+    "Heat the oven to 180°C (160°C fan).",
+    "Soften an onion and the {veg}, add curry powder and the {protein}, and cook through with a spoon of {flavour}.",
+    "Spread in a dish. Beat the {egg} (1 per two people) with a little milk and pour over.",
+    "Bake for 30 minutes until the topping is set and golden."
+   ]
+  },
+  {
+   "id": "samp_and_beans",
+   "name": "Samp and beans",
+   "family": "samp",
+   "slots": [
+    {
+     "role": "base",
+     "required": true,
+     "key": "base",
+     "acceptedTags": [
+      "maize"
+     ]
+    },
+    {
+     "role": "protein",
+     "required": true,
+     "key": "beans",
+     "acceptedTags": [
+      "bean",
+      "pulse"
+     ]
+    },
+    {
+     "role": "veg",
+     "required": false,
+     "key": "veg",
+     "acceptedTags": [
+      "allium",
+      "root",
+      "soft"
+     ]
+    },
+    {
+     "role": "flavour",
+     "required": false,
+     "key": "flavour",
+     "acceptedTags": [
+      "stock",
+      "spice",
+      "sauce"
+     ]
+    }
+   ],
+   "equipment": [
+    "hob"
+   ],
+   "tags": [],
+   "staplesNeeded": [
+    "salt"
+   ],
+   "timeMinutes": 120,
+   "steps": [
+    "Soak dried samp and beans overnight, or use cooked beans and pre-soaked samp.",
+    "Simmer the {base} and {beans} in plenty of water until soft, about 2 hours for dried.",
+    "Add the softened {veg} and {flavour} for the last 20 minutes and season."
+   ]
+  }
+ ],
+ "review": {
+  "status": "unreviewed",
+  "note": "South African names, foods and recipes drafted by an AI agent; need review by a South African cook."
+ }
+}

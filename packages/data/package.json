@@ -1,0 +1,14 @@
+{
+  "name": "@half-onion/data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Half Onion food and template packs, with validators.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@half-onion/core": "0.1.0"
+  }
+}

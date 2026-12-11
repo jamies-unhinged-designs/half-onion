@@ -1,0 +1,18 @@
+# Signing keys must never be committed.
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig
+# Bubblewrap regenerates the Android project from twa-manifest.json.
+app/
+build/
+gradle/
+.gradle/
+build.gradle
+settings.gradle
+gradle.properties
+gradlew
+gradlew.bat
+manifest-checksum.txt
+store_icon.png

@@ -1,0 +1,19 @@
+{
+  "name": "@half-onion/sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Household sync: a Yjs document of the shared list and shelf, encrypted on the device. Off by default; needs an independent security review before release.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/protocol.ts"
+  },
+  "dependencies": {
+    "libsodium-wrappers": "0.8.4",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers": "0.8.2"
+  }
+}

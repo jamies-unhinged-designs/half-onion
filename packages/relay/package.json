@@ -1,0 +1,21 @@
+{
+  "name": "@half-onion/relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blind relay for household sync: stores and forwards encrypted updates it cannot read. Not deployed; needs an independent security review.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "@half-onion/sync": "0.1.0",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "half-onion",
+  "private": true,
+  "type": "module",
+  "description": "Dinner from what you already have.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/data",
+    "packages/sync",
+    "packages/relay",
+    "app"
+  ],
+  "scripts": {
+    "test": "npm run test:py && npm run test:ts && npm run typecheck && npm run check -w app && npm run build -w app",
+    "test:py": "python3 -S -B -m unittest discover -s tests -t .",
+    "test:ts": "node --test \"packages/*/test/*.test.ts\" \"app/test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "parity:fixtures": "python3 -S -B tools/make_parity_fixtures.py > packages/core/test/fixtures/parity.json",
+    "dev": "npm run dev -w app"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

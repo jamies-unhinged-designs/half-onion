@@ -1,0 +1,10 @@
+{
+  "id": "base",
+  "version": "0.1.0",
+  "locale": "en",
+  "description": "Foods and templates shared by every region. Region packs add names, prices and local foods.",
+  "review": {
+    "status": "unreviewed",
+    "note": "Allergens, date types, recipes and the mapping of foods to FoodKeeper products were drafted by an AI agent and need human review before public release (ARCHITECTURE.md §7, §8). Shelf lives come from cited sources only: see packages/data/sources/README.md."
+  }
+}
