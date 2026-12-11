@@ -28,3 +28,9 @@ sign-off the architecture requires.
 - Household sync: build it, switched off (J: "Build it, switched off"). No
   hosting or paid services; the relay is code and a local development server
   only. It needs an independent security review before it can be switched on.
+- Release (J: "Yeah, you can set it up that way. I don't have money currently
+  to do the Google Play Store. Maybe next year in Jan I will."): code public on
+  J's open-source GitHub account, website on Cloudflare Pages (free), Google
+  Play later via a website wrapper, no Apple, no paid services, sync stays off.
+  A permissive licence was asked for; MIT was chosen. J moves the repository,
+  connects Cloudflare and opens the Play account.

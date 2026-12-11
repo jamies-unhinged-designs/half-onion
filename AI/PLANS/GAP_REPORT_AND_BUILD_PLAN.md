@@ -96,7 +96,7 @@ shared scenarios.
   later.
 - **Food-safety reviewer.** The design requires a human sign-off on anything
   touching allergens, shelf lives or encryption.
-- **Publishing and costs.** Google Play developer account (one-off fee), Apple
-  developer account (yearly fee), F-Droid listing, where to host the web app
-  and the relay, making the repository public, licences (the design names
-  MPL-2.0, AGPL-3.0 and CC BY-SA), and the name and trademark.
+- **Publishing and costs.** Answered 11 Dec 2026: free and low maintenance.
+  Code public on J's open-source GitHub account, website on Cloudflare Pages,
+  Google Play next year, no Apple, MIT licence. Steps are in
+  [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md).

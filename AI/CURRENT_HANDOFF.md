@@ -10,6 +10,7 @@ Last verified: 2026-11-15 @ 0b9ac9eacd6f8ac500dd058528e69868d2f03fbe
 > [PLANS/GAP_REPORT_AND_BUILD_PLAN.md](./PLANS/GAP_REPORT_AND_BUILD_PLAN.md).
 > Household sync is built but switched off (`VITE_SYNC=on` builds only) and
 > must have an independent security review: [PLANS/SYNC_THREAT_MODEL.md](./PLANS/SYNC_THREAT_MODEL.md).
+> Release plan and J's steps: [PLANS/RELEASE_CHECKLIST.md](./PLANS/RELEASE_CHECKLIST.md).
 
 ## Current state
 
