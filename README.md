@@ -12,23 +12,28 @@ Half Onion helps households decide what to cook for dinner starting from the
 perishable food that needs eating first. The overall architecture is recorded in
 [AI/PLANS/ARCHITECTURE.md](./AI/PLANS/ARCHITECTURE.md).
 
-Current status: **Stage 1 foundation** — pure-Python 3.8+ standard-library
-skeleton (`half_onion/`) and `unittest` suite (`tests/`), with Stage 1 tasks
-drafted as `PATCH_001`–`PATCH_003` (`status: draft`, awaiting owner approval).
+Current status: **Stage 2, preview.** An offline web app (Svelte, TypeScript)
+for one household: setup, three dinners from what needs using, quick pick, the
+use-first shelf, leftovers, the shopping list, use-up night and a savings tally.
+UK and South Africa packs. Household sync is not built yet. Recipes, allergens
+and food data have not had their human safety review.
+
+The Python package in `half_onion/` is the reference engine; the TypeScript
+engine in `packages/core` is checked against it.
 
 ## Setup
 
-- **Python:** 3.8 or newer (standard library only; no third-party runtime or
-  test dependencies).
-- No network access, external services, or UI toolchain are required for Stage 1.
-
-## Use
-
-Run the test suite from the repository root:
+- **Node.js** 22.18 or newer, and **Python** 3.8 or newer for the reference
+  engine's tests.
 
 ```sh
-python -S -B -m unittest discover -s tests -t .
+npm ci
+npm test        # every check
+npm run dev     # run the app locally
 ```
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) to add recipes, foods, regions or
+translations, and [PRIVACY.md](./PRIVACY.md) for what the app stores.
 
 ## Project guidance
 

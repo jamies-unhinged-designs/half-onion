@@ -4,6 +4,7 @@
 import { daysBetween, type IsoDate } from '@half-onion/core';
 import type { AppState } from './state.ts';
 import { isUseUpNight } from './rituals.ts';
+import { t } from './i18n.ts';
 
 export interface ReminderPlan {
   at: Date;
@@ -25,13 +26,13 @@ export function planReminder(state: AppState, foodName: (id: string) => string, 
   at.setHours(h || 17, m || 0, 0, 0);
   if (at <= now) return null; // today's slot has passed; one a day at most
   if (urgent.length === 0) {
-    return { at, title: 'Half Onion', body: 'Use-up night: one dinner to clear the fridge before tomorrow’s shop.' };
+    return { at, title: t('appName'), body: t('reminder.useUp') };
   }
   const names = [...new Set(urgent.map(({ s }) => foodName(s.foodId)))].slice(0, 2);
   const days = urgent[0].days;
   return {
     at,
-    title: 'Half Onion',
-    body: `${names.join(' and ')}: ${days === 0 ? 'use today' : '1 day left'}. Dinners ready.`,
+    title: t('appName'),
+    body: t('reminder.urgent', { foods: names.join(t('reminder.and')), days: t(days === 0 ? 'days.0' : 'days.1') }),
   };
 }
