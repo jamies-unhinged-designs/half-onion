@@ -51,6 +51,8 @@ export interface SuggestInput {
   today: IsoDate;
   limit?: number;
   history?: History;
+  /** The disclosed veg-or-pulse nudge; households can switch it off. Default on. */
+  nudges?: boolean;
 }
 
 const URGENCY_POINTS: Record<number, number> = { 0: 10, 1: 6, 2: 3 };
@@ -135,7 +137,7 @@ export function suggestDinners(input: SuggestInput): Suggestion[] {
       const days = daysRemaining(f.shelfItem as ShelfItem, today);
       score += URGENCY_POINTS[days] ?? (days > 2 ? 1 : 0);
     }
-    const bonus = filledFoods.some(isVegOrPulse);
+    const bonus = (input.nudges ?? true) && filledFoods.some(isVegOrPulse);
     if (bonus) score += VEG_PULSE_BONUS;
     if (input.history) {
       score += Math.min(TASTE_MAX, input.history.picks?.[template.id] ?? 0);

@@ -12,5 +12,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts"]
+  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "app/test/**/*.ts", "app/src/lib/**/*.ts", "app/scripts/**/*.ts"],
+  "exclude": ["app/src/lib/**/*.svelte.ts"]
 }

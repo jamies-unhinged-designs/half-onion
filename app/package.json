@@ -1,0 +1,19 @@
+{
+  "name": "@half-onion/app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Half Onion installable web app (wrapped for Android and iOS with Capacitor later).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/budget.ts",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "vite": "^7.3.8"
+  }
+}
