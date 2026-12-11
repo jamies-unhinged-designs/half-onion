@@ -84,6 +84,8 @@ shared scenarios.
    [SYNC_THREAT_MODEL.md](./SYNC_THREAT_MODEL.md).*
 8. **Release prep.** Capacitor config for Android and iOS, licences, charter,
    contribution guide, reproducible build notes.
+   *In progress: see [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md). Capacitor
+   waits for J to choose the app id.*
 
 ## Decisions only J can make
 
