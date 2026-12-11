@@ -5,6 +5,12 @@
   import { weeklyRecap } from '../lib/rituals.ts';
   import { exportData, importData, initialState } from '../lib/state.ts';
   import { store } from '../lib/store.svelte.ts';
+  import { SYNC_ENABLED } from '../lib/syncFlag.ts';
+
+  /** Importing or deleting replaces everything, so stop sharing first: it must not wipe the household. */
+  async function leaveHousehold() {
+    if (SYNC_ENABLED) (await import('../lib/syncSession.svelte.ts')).session.leave();
+  }
 
   let message = $state('');
   const pack = $derived(store.pack);
@@ -26,6 +32,7 @@
     if (!file) return;
     try {
       const next = importData(await file.text());
+      await leaveHousehold();
       store.update(() => next);
       message = '';
     } catch (e) {
@@ -40,8 +47,10 @@
     store.update((s) => ({ ...s, setup: { ...s.setup, reminders: on } }));
   }
 
-  function reset() {
-    if (confirm(t('more.resetConfirm'))) store.update(() => initialState());
+  async function reset() {
+    if (!confirm(t('more.resetConfirm'))) return;
+    await leaveHousehold();
+    store.update(() => initialState());
   }
 </script>
 
@@ -76,6 +85,10 @@
     </select>
     <p><button type="button" onclick={() => store.update((s) => ({ ...s, setupDone: false }))}>{t('more.editSetup')}</button></p>
   </section>
+
+  {#if SYNC_ENABLED}
+    {#await import('./HouseholdSync.svelte') then m}<m.default />{/await}
+  {/if}
 
   <section class="card">
     <div class="row">

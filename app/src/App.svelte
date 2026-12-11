@@ -8,12 +8,20 @@
   import Shelf from './components/Shelf.svelte';
   import More from './components/More.svelte';
   import List from './components/List.svelte';
+  import { SYNC_ENABLED } from './lib/syncFlag.ts';
 
   type Tab = 'tonight' | 'shelf' | 'list' | 'more';
   let tab = $state<Tab>('tonight');
   const tabs: Tab[] = ['tonight', 'shelf', 'list', 'more'];
 
   $effect(() => setLocale(store.pack.locale));
+
+  // Household sync is off unless built with VITE_SYNC=on; then a saved household reconnects.
+  onMount(() => {
+    if (!SYNC_ENABLED) return;
+    if (location.hash.includes('#join=')) tab = 'more';
+    import('./lib/syncSession.svelte.ts').then((m) => m.session.resume());
+  });
 
   onMount(() => {
     const onVisible = () => { if (document.visibilityState === 'visible') store.refreshToday(); };

@@ -28,6 +28,11 @@ self.addEventListener('notificationclick', (e) => { e.notification.close(); e.wa
 
 export default defineConfig({
   base: './',
+  // Household sync stays out of the build unless VITE_SYNC=on (see src/lib/syncFlag.ts).
+  define: {
+    __HALF_ONION_SYNC__: JSON.stringify(process.env.VITE_SYNC === 'on'),
+    __HALF_ONION_RELAY__: JSON.stringify(process.env.VITE_RELAY_URL ?? 'ws://localhost:8787'),
+  },
   plugins: [svelte(), offlineServiceWorker()],
   build: { target: 'es2020', sourcemap: false, assetsInlineLimit: 0 },
 });

@@ -15,7 +15,8 @@ perishable food that needs eating first. The overall architecture is recorded in
 Current status: **Stage 2, preview.** An offline web app (Svelte, TypeScript)
 for one household: setup, three dinners from what needs using, quick pick, the
 use-first shelf, leftovers, the shopping list, use-up night and a savings tally.
-UK and South Africa packs. Household sync is not built yet. Recipes, allergens
+UK and South Africa packs. Household sync is built but switched off until it
+has a security review ([threat model](./AI/PLANS/SYNC_THREAT_MODEL.md)). Recipes, allergens
 and food data have not had their human safety review.
 
 The Python package in `half_onion/` is the reference engine; the TypeScript

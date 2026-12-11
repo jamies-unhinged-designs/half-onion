@@ -25,3 +25,6 @@ sign-off the architecture requires.
 - Shelf-life data: J uploaded the FoodKeeper JSON; it is the US baseline, with
   UK figures from the Food Standards Agency.
 - South Africa leftovers: keep the US figure of 3 days (J: "Keep 3 days").
+- Household sync: build it, switched off (J: "Build it, switched off"). No
+  hosting or paid services; the relay is code and a local development server
+  only. It needs an independent security review before it can be switched on.

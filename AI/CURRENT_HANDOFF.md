@@ -8,7 +8,8 @@ Last verified: 2026-11-15 @ 0b9ac9eacd6f8ac500dd058528e69868d2f03fbe
 > overrides, the single-player app, shopping list and weekly rituals. Run
 > `npm ci && npm test`. Open items and decisions for J are in
 > [PLANS/GAP_REPORT_AND_BUILD_PLAN.md](./PLANS/GAP_REPORT_AND_BUILD_PLAN.md).
-> Household sync is not built and must have an independent security review.
+> Household sync is built but switched off (`VITE_SYNC=on` builds only) and
+> must have an independent security review: [PLANS/SYNC_THREAT_MODEL.md](./PLANS/SYNC_THREAT_MODEL.md).
 
 ## Current state
 

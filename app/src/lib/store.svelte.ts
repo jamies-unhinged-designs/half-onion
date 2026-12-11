@@ -21,9 +21,26 @@ class Store {
     setLocale(this.pack.locale);
   }
 
+  /** Called with the old and new state after every local change (household sync uses this). */
+  private watchers: ((prev: AppState, next: AppState) => void)[] = [];
+
   update(change: (s: AppState) => AppState): void {
-    this.state = change($state.snapshot(this.state) as AppState);
+    const prev = $state.snapshot(this.state) as AppState;
+    const next = change(structuredClone(prev));
+    this.state = next;
     this.save();
+    for (const watch of this.watchers) watch(prev, $state.snapshot(this.state) as AppState);
+  }
+
+  /** Swap in state that arrived from elsewhere (household sync), without telling watchers. */
+  replace(next: AppState): void {
+    this.state = next;
+    this.save();
+  }
+
+  watch(fn: (prev: AppState, next: AppState) => void): () => void {
+    this.watchers.push(fn);
+    return () => { this.watchers = this.watchers.filter((w) => w !== fn); };
   }
 
   save(): void {

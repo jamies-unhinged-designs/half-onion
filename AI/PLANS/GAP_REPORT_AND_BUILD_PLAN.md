@@ -79,6 +79,9 @@ shared scenarios.
    reminder at the chosen time when something is about to turn.
 7. **Household sync.** Yjs document, libsodium encryption, relay service in one
    container, QR join. Held for human or independent review before release.
+   *Built 11 Dec 2026, switched off (J: "Build it, switched off"): join link
+   rather than QR for now, dev relay only, no hosting. See
+   [SYNC_THREAT_MODEL.md](./SYNC_THREAT_MODEL.md).*
 8. **Release prep.** Capacitor config for Android and iOS, licences, charter,
    contribution guide, reproducible build notes.
 
