@@ -66,7 +66,7 @@
     <h3>{t('add.date')}</h3>
     <p class="muted">{t('add.dateHint')}</p>
     <DateChoice today={store.today} bind:value={useBy} suggested={sourcedDate} />
-    <div class="row" style="margin-top:0.75rem">
+    <div class="row gap-top">
       <button type="button" class="primary" disabled={!useBy} onclick={save}>{t('add.save')}</button>
       <button type="button" onclick={onclose}>{t('add.cancel')}</button>
     </div>

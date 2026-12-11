@@ -77,7 +77,7 @@
   {:else}
     <form class="row" onsubmit={(e) => { e.preventDefault(); if (text.trim()) add(matches.length === 1 ? matches[0].id : undefined); }}>
       <label class="visually-hidden" for="list-add">{t('list.addLabel')}</label>
-      <input id="list-add" type="text" autocomplete="off" placeholder={t('list.addLabel')} bind:value={text} style="flex:1" />
+      <input id="list-add" type="text" autocomplete="off" placeholder={t('list.addLabel')} bind:value={text} class="grow" />
       <button type="submit" class="primary" disabled={!text.trim()}>{t('list.add')}</button>
     </form>
     {#if matches.length}

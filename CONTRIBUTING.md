@@ -79,3 +79,6 @@ a key that is missing.
   fixtures from Python).
 - No analytics, ads, tracking or third-party SDKs.
 - Keep the app shell under 300 KB compressed; the build checks it.
+- No inline `style="…"` attributes or inline scripts: the built page's Content
+  Security Policy blocks them. Use a class in the component's `<style>` block.
+- Builds must stay reproducible (`npm run repro -w app`).

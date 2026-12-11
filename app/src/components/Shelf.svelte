@@ -69,7 +69,7 @@
       {:else if freezing === item.id}
         <p>{t('shelf.freezeAsk')}</p>
         <DateChoice today={store.today} bind:value={freezeDate} quickDays={[]} />
-        <div class="row" style="margin-top:0.5rem">
+        <div class="row gap-top">
           <button type="button" class="primary" disabled={!freezeDate} onclick={saveFreeze}>{t('shelf.froze')}</button>
           <button type="button" onclick={() => (freezing = null)}>{t('add.cancel')}</button>
         </div>

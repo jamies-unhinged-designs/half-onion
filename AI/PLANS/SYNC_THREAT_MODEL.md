@@ -49,7 +49,7 @@ shared without detection.
 | Someone gets a join link | They become a full member: read, change, delete. | No way to remove a member or rotate the key yet. Leaving only stops sharing on that device. The fix is a new household. |
 | Lost or stolen phone | Holds the key in local storage. | Same as above. No forward secrecy: an old key reads all past data held by the relay. |
 | Malicious member | Can delete or change anything shared, or upload a snapshot with deletions. | No per-member signatures, so no record of who changed what. Consider signing updates with per-device keys. |
-| XSS or a bad dependency in the app | Could read the household key from local storage. | Add a strict Content Security Policy (libsodium needs `'wasm-unsafe-eval'`; `connect-src` limited to the relay). Pin and audit `libsodium-wrappers`, `yjs`, `ws`. |
+| XSS or a bad dependency in the app | Could read the household key from local storage. The built page has a Content Security Policy (`app/scripts/csp.ts`): no inline scripts or styles, `'wasm-unsafe-eval'` only in sync builds, `connect-src` limited to the relay. | Check the policy in real browsers (libsodium's loading has not been tried under it). Pin and audit `libsodium-wrappers`, `yjs`, `ws`. |
 | Household id squatting | The first device to say hello pins the token hash. Ids are 128-bit random, so guessing is not practical. | The relay operator could squat on ids it sees. Harmless to confidentiality; it is a denial of service. |
 | Relay overloaded | Limits per message (64 KB update, 1 MB snapshot), 5000 updates before a snapshot is required, 10,000 households, 600 messages a minute per connection, households idle 90 days deleted. | Limits are guesses. ARCHITECTURE.md said one year idle; 90 days chosen here, to confirm. No limit per network address. |
 | Document growth | Snapshots trim the relay's log. | Yjs keeps tombstones, and `events`/`cooked` grow forever. Needs a trimming policy. |
@@ -59,7 +59,7 @@ shared without detection.
 ## Before it can be switched on
 
 1. Independent security review of `packages/sync`, `packages/relay` and `app/src/lib/householdSync.ts`, against this document.
-2. Content Security Policy in `app/index.html`.
+2. Check the Content Security Policy in real browsers with sync switched on.
 3. A decision by J on hosting: who runs the relay, where, the monthly cost, an abuse contact, and log retention (the relay itself keeps no logs).
 4. Persistent storage for the relay (it is memory only now).
 5. PRIVACY.md updated to describe what the relay sees.

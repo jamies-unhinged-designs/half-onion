@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { contentSecurityPolicy } from './scripts/csp.ts';
 
 /** Writes sw.js with the list of built files, so the app works fully offline. */
 function offlineServiceWorker(): Plugin {
@@ -26,13 +27,27 @@ self.addEventListener('notificationclick', (e) => { e.notification.close(); e.wa
   };
 }
 
+/** Adds the Content Security Policy from scripts/csp.ts to the built page. */
+function securityPolicy(sync: boolean, relay: string): Plugin {
+  return {
+    name: 'half-onion-csp',
+    apply: 'build',
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: contentSecurityPolicy(sync, relay) }, injectTo: 'head-prepend' },
+    ],
+  };
+}
+
+const SYNC = process.env.VITE_SYNC === 'on';
+const RELAY = process.env.VITE_RELAY_URL ?? 'ws://localhost:8787';
+
 export default defineConfig({
   base: './',
   // Household sync stays out of the build unless VITE_SYNC=on (see src/lib/syncFlag.ts).
   define: {
-    __HALF_ONION_SYNC__: JSON.stringify(process.env.VITE_SYNC === 'on'),
-    __HALF_ONION_RELAY__: JSON.stringify(process.env.VITE_RELAY_URL ?? 'ws://localhost:8787'),
+    __HALF_ONION_SYNC__: JSON.stringify(SYNC),
+    __HALF_ONION_RELAY__: JSON.stringify(RELAY),
   },
-  plugins: [svelte(), offlineServiceWorker()],
+  plugins: [svelte(), offlineServiceWorker(), securityPolicy(SYNC, RELAY)],
   build: { target: 'es2020', sourcemap: false, assetsInlineLimit: 0 },
 });

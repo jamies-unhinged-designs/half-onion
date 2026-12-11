@@ -88,6 +88,8 @@ input[type='text'], input[type='search'], input[type='date'], input[type='time']
 .badge.green { background: var(--green-bg); color: var(--green); }
 
 .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.gap-top { margin-top: 0.75rem; }
+.grow { flex: 1; }
 .spread { justify-content: space-between; }
 .stack > * + * { margin-top: 0.75rem; }
 
